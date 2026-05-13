@@ -1,0 +1,41 @@
+/* Small solid dot — follows mouse instantly */
+.dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grad-sunset);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 0 8px rgba(236,72,153,0.6);
+}
+
+/* Larger ring — lags behind for feel */
+.trail {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(168,85,247,0.5);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.2s ease;
+}
+
+/* On hover: dot grows, ring brightens */
+.dot.hover {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 16px rgba(249,115,22,0.7);
+}
+
+.dot.hover ~ .trail {
+  border-color: rgba(249,115,22,0.6);
+}
+
+@media (hover: none) {
+  .dot, .trail { display: none; }
+}

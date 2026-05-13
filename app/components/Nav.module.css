@@ -1,0 +1,32 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 48px;
+  transition: background 0.3s, padding 0.3s, backdrop-filter 0.3s;
+}
+.nav.scrolled {
+  background: rgba(14,8,24,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.06em; display: flex; gap: 4px; align-items: baseline; }
+.logoText { color: var(--cream); }
+.logoAccent { background: var(--grad-sunset); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.links { display: flex; align-items: center; gap: 36px; }
+.links a { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(253,244,239,0.55); transition: color 0.2s; }
+.links a:hover { color: var(--cream); }
+.bookBtn {
+  font-family: var(--font-mono) !important; font-size: 11px !important; letter-spacing: 0.12em !important;
+  text-transform: uppercase !important; color: white !important;
+  background: var(--grad-sunset); padding: 10px 22px !important; border-radius: 20px;
+  transition: opacity 0.2s, transform 0.15s !important;
+}
+.bookBtn:hover { opacity: 0.9; transform: translateY(-1px); }
+@media (max-width: 768px) {
+  .nav { padding: 18px 24px; }
+  .nav.scrolled { padding: 12px 24px; }
+  .links a:not(.bookBtn) { display: none; }
+  .links { gap: 12px; }
+}

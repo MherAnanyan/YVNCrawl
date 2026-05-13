@@ -1,0 +1,76 @@
+.section { padding: 120px 80px; position: relative; overflow: hidden; }
+.section::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 50%, rgba(249,115,22,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.07) 0%, transparent 60%);
+}
+
+.inner { display: grid; grid-template-columns: 1fr 390px; gap: 80px; align-items: start; max-width: 1120px; position: relative; z-index: 1; }
+
+.label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange-bright); margin-bottom: 12px; }
+.title { font-family: var(--font-display); font-size: clamp(40px,6vw,72px); color: var(--cream); line-height: 0.95; margin-bottom: 48px; }
+
+.grid { display: flex; flex-direction: column; }
+.item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.item:first-child { border-top: 1px solid var(--border); }
+.icon { font-size: 22px; width: 34px; flex-shrink: 0; line-height: 1.4; }
+.itemTitle { font-weight: 500; font-size: 15px; color: var(--cream); margin-bottom: 2px; }
+.itemSub { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+
+.notIncluded { margin-top: 32px; }
+.niLabel { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.niItem { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(253,244,239,0.3); padding: 6px 0; }
+.niX { color: rgba(168,85,247,0.4); font-weight: 500; font-size: 16px; line-height: 1; }
+
+/* Price card */
+.priceCard {
+  background: linear-gradient(145deg, rgba(124,58,237,0.15), rgba(236,72,153,0.08), rgba(249,115,22,0.06));
+  border: 1px solid var(--border-bright);
+  border-radius: 20px; padding: 36px 32px;
+  position: sticky; top: 100px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 60px rgba(124,58,237,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.priceBadge {
+  display: inline-block; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em;
+  text-transform: uppercase; background: rgba(249,115,22,0.15); color: var(--orange-bright);
+  border: 1px solid rgba(249,115,22,0.3); padding: 4px 12px; border-radius: 20px; margin-bottom: 20px;
+}
+
+.priceLabel { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+.price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; }
+.priceAmt { font-family: var(--font-display); font-size: 68px; line-height: 1;
+  background: var(--grad-warm); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.pricePer { font-size: 14px; color: var(--muted); }
+
+.priceDesc { font-size: 14px; color: rgba(253,244,239,0.5); line-height: 1.65; margin-bottom: 24px; }
+
+.priceBtn {
+  display: block; width: 100%; text-align: center; padding: 14px;
+  border-radius: 50px; font-weight: 700; font-size: 14px; color: white;
+  background: var(--grad-sunset);
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s; margin-bottom: 12px;
+  position: relative; overflow: hidden;
+}
+.priceBtn::before { content: ''; position: absolute; inset: 0; border-radius: 50px; background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent); pointer-events: none; }
+.priceBtn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 10px 30px rgba(236,72,153,0.35); }
+
+.priceNote { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+
+.privateBtn {
+  display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--purple-pale); padding: 10px 0;
+  border-bottom: 1px solid rgba(168,85,247,0.2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.privateBtn:hover { border-color: rgba(168,85,247,0.5); color: var(--cream); }
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr; gap: 48px; }
+  .priceCard { position: static; }
+  .section { padding: 80px 24px; }
+}
